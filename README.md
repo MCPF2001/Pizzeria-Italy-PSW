@@ -1,71 +1,148 @@
 # Pizzeria Italy PSW 🍕
 
-Benvenuto/a nel progetto **Pizzeria Italy PSW**, un sito web creato per un esame accademico.
-Questo progetto simula una piattaforma di prenotazione e gestione ordini per una pizzeria, ispirata a servizi come Just Eat. È stato sviluppato utilizzando tecnologie moderne e scalabili.
+Benvenuto/a nel progetto **Pizzeria Italy PSW**, un'applicazione web realizzata per un esame accademico.
+
+Il progetto simula una piattaforma di gestione e ordinazione online per una pizzeria, ispirata ai servizi di food delivery come Just Eat.
+
+L'interfaccia è stata completamente riprogettata per offrire un'esperienza moderna, intuitiva e responsive.
 
 ---
 
-## 🛠️ Tecnologie Utilizzate
+## 🛠️ Tecnologie utilizzate
 
-- **Backend**: [Spring Boot](https://spring.io/projects/spring-boot) - per la logica di business e la gestione delle API REST.
-- **Frontend**: [Angular](https://angular.io/) (modalità standalone) - per l'interfaccia utente dinamica e interattiva.
-- **Database**: [PostgreSQL](https://www.postgresql.org/) - per la gestione e archiviazione dei dati.
-- **Autenticazione**: [Keycloak](https://www.keycloak.org/) - per gestire autenticazione e autorizzazione basata su token.
+- **Backend:** [Spring Boot](https://spring.io/projects/spring-boot) – logica di business e API REST.
+- **Frontend:** [Angular 19](https://angular.dev/) – interfaccia dinamica con componenti standalone.
+- **Database:** [PostgreSQL](https://www.postgresql.org/) – gestione e archiviazione dei dati.
+- **Autenticazione:** [Keycloak](https://www.keycloak.org/) – autenticazione e autorizzazione tramite OAuth 2.0 e OpenID Connect.
 
 ---
 
-## 📂 Struttura del Progetto
+## 📂 Struttura del progetto
 
 ### Backend
-Il codice del backend è scritto in Java utilizzando Spring Boot. Le funzionalità includono:
-- Gestione degli utenti (registrazione, login).
-- Gestione dei prodotti (pizze, bevande, ecc.).
+
+Il backend è sviluppato in Java utilizzando Spring Boot.
+
+Funzionalità principali:
+
+- Gestione degli utenti.
+- Gestione dei prodotti.
+- Gestione del carrello.
 - Gestione degli ordini.
+- Integrazione con Keycloak.
+- Comunicazione mediante API REST.
 
 ### Frontend
-L'interfaccia utente è costruita in Angular ed è responsiva, pensata per offrire una navigazione intuitiva.
+
+L'interfaccia utente è sviluppata in Angular e presenta:
+
+- Design moderno e responsive.
+- Catalogo dei prodotti con ricerca e filtri.
+- Carrello interattivo.
+- Checkout.
+- Storico e gestione degli ordini.
+- Profilo utente.
+- Gestione dei prodotti.
+- Modalità demo con dati fittizi.
+- Integrazione con Spring Boot e Keycloak.
 
 ### Database
-Il database è gestito con PostgreSQL. Utilizza tabelle per utenti, prodotti e ordini.
+
+Il database PostgreSQL gestisce la persistenza degli utenti, dei prodotti e degli ordini.
 
 ---
 
-## 🚀 Come Eseguire il Progetto
+## 📸 Screenshots
+
+Di seguito sono riportate alcune schermate del frontend nella modalità dimostrativa.
+
+### Homepage
+
+![Homepage](docs/screenshots/homepage.png)
+
+### Menu e catalogo prodotti
+
+![Menu](docs/screenshots/homepage2.png)
+
+### Carrello e checkout
+
+![Carrello](docs/screenshots/carrello.png)
+
+### Storico ordini
+
+![Ordini](docs/screenshots/ordine2.png)
+
+### Profilo utente
+
+![Profilo](docs/screenshots/profilo.png)
+
+---
+
+## 🚀 Come eseguire il progetto
 
 ### Prerequisiti
-- **Java 17+**
-- **Node.js 18+**
-- **PostgreSQL**
-- **Keycloak**
 
-### Passaggi
-1. Clona il repository:
-   ```bash
-   git clone https://github.com/MCPF2001/pizzeria-italy-psw.git
-Configura il database PostgreSQL:
+- Java 17+
+- Node.js 22 LTS
+- Angular CLI
+- PostgreSQL
+- Keycloak
 
-Crea un database chiamato pizzeria_db.
-Configura le credenziali nel file application.yml.
-Configura Keycloak:
+### 1. Clonare il repository
 
-Importa il file di configurazione (se fornito) o crea manualmente un nuovo realm.
-Configura un client per il frontend.
-Avvia il backend:
+```bash
+git clone https://github.com/MCPF2001/pizzeria-italy-psw.git
+```
 
-bash
-Copia codice
+### 2. Configurare il database
+
+- Creare un database PostgreSQL chiamato `pizzeria_db`.
+- Configurare le credenziali nel file `application.yml`.
+
+### 3. Configurare Keycloak
+
+- Importare la configurazione, se disponibile, oppure creare un realm.
+- Configurare il client Angular.
+- Configurare le autorizzazioni e gli URI di reindirizzamento.
+
+### 4. Avviare il backend
+
+Dalla directory del backend:
+
+```bash
 ./mvnw spring-boot:run
-Avvia il frontend:
+```
 
-bash
-Copia codice
-cd frontend
-npm install
-ng serve
-Accedi al sito in http://localhost:4200.
+### 5. Avviare il frontend
 
-👥 Contribuire
-Chiunque è libero di utilizzare e modificare questo progetto a proprio piacimento. Sentiti libero/a di migliorare il codice, aggiungere funzionalità o adattarlo alle tue necessità.
+Dalla directory del frontend Angular:
 
-📬 Contatti
-Per qualsiasi domanda o suggerimento, puoi contattarmi su Telegram: @MCPF2001
+```bash
+npm ci
+npm start
+```
+
+---
+
+## 🌐 Modalità di funzionamento
+
+| Modalità | URL | Descrizione |
+|---|---|---|
+| Reale | http://localhost:4200/?demo=0 | Integrazione con Spring Boot e Keycloak |
+| Demo | http://localhost:4200/?demo=1 | Funzionamento con dati fittizi |
+
+La modalità demo permette di esplorare l'interfaccia e testare le principali funzionalità senza avviare il backend o il server di autenticazione.
+
+---
+
+## 👥 Contribuire
+
+Sono benvenuti contributi, suggerimenti, segnalazioni di bug e proposte di miglioramento.
+
+---
+
+## 📬 Contatti
+
+Per domande o suggerimenti, contattare:
+
+- Telegram: [@MCPF2001](https://t.me/MCPF2001)
