@@ -1,0 +1,15 @@
+<div class="shell page">
+  <a routerLink="/" class="back-link"><app-icon name="back"/> Torna al menu</a>
+  <div class="page-head"><h1>I miei ordini</h1><p>Segui gli ordini in corso e consulta il tuo storico.</p></div>
+  <div class="orders-tabs"><button *ngFor="let f of ['Tutti','In corso','Conclusi','Annullati']" [class.active]="filter===f" [attr.aria-pressed]="filter===f" (click)="filter=f">{{f}}</button></div>
+  <div class="feedback error" role="alert" *ngIf="errorMessage">{{errorMessage}}</div>
+  <div class="panel empty-state" *ngIf="isLoading">Caricamento...</div>
+  <div class="panel empty-state" *ngIf="!isLoading&&!filtered.length&&!errorMessage"><span class="empty-icon"><app-icon name="receipt"/></span><h2>Nessun ordine</h2><p>Non ci sono ordini in questa sezione.</p><a routerLink="/" class="btn primary">Sfoglia il menu</a></div>
+  <div class="orders-grid"><article class="panel order-card" *ngFor="let o of filtered">
+    <header class="order-head"><span class="order-icon"><app-icon name="receipt"/></span><div><h3>Ordine #{{o.idOrdine}}</h3><p>{{o.data|date:'dd MMM yyyy':undefined:'it'}} <span *ngIf="o.ora">· {{o.ora}}</span></p></div><span class="pill status" [class.cancelled]="status(o).includes('annull')" [class.pending]="canCancel(o)">{{o.stato}}</span></header>
+    <div class="order-products"><div *ngFor="let p of o.prodotti"><span><strong>{{p.quantita}}×</strong> {{p.nome}}</span><strong>{{p.prezzo*p.quantita|currency:'EUR':'symbol':'1.2-2':'it'}}</strong></div></div>
+    <p *ngIf="o.indirizzo" class="address"><app-icon name="pin"/> {{o.indirizzo}}</p><p *ngIf="o.motivo" class="address">Motivo: {{o.motivo}}</p>
+    <footer class="order-bottom"><div><small>Totale</small><strong>{{total(o)|currency:'EUR':'symbol':'1.2-2':'it'}}</strong></div><button class="btn outline danger" *ngIf="canCancel(o)&&cancelId!==o.idOrdine" (click)="open(o)">Annulla ordine</button></footer>
+    <form class="cancel-form" *ngIf="cancelId===o.idOrdine" (ngSubmit)="cancel(o)" #cancelForm="ngForm"><div class="field"><label [for]="'reason-'+o.idOrdine">Motivo dell’annullamento</label><textarea [id]="'reason-'+o.idOrdine" name="reason" [(ngModel)]="motivo" required placeholder="Inserisci il motivo"></textarea></div><div class="actions"><button type="button" class="btn outline" (click)="cancelId=null">Indietro</button><button class="btn primary" [disabled]="busy||!motivo.trim()">Conferma annullamento</button></div></form>
+  </article></div>
+</div>

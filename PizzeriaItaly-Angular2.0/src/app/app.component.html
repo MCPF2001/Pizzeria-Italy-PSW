@@ -1,0 +1,24 @@
+<a class="skip" href="#content">Vai al contenuto</a>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" routerLink="/" (click)="menuOpen=false" aria-label="Pizzeria Italy — Home"><span class="brand-mark"><app-icon name="pizza"/></span><span>pizzeria<span class="brand-accent">italy.</span><small>PIZZA ARTIGIANALE</small></span></a>
+    <nav [class.open]="menuOpen" aria-label="Navigazione principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="menuOpen=false">Menu</a>
+      <a routerLink="/ordine" routerLinkActive="active" (click)="menuOpen=false">I miei ordini</a>
+      <a routerLink="/cliente" routerLinkActive="active" (click)="menuOpen=false">Profilo</a>
+      <button *ngIf="!demo" type="button" class="link-button" (click)="logout()">Esci</button>
+    </nav>
+    <div class="header-actions">
+      <span class="demo-label" *ngIf="demo">Demo</span>
+      <a class="cart-button" routerLink="/carrello" (click)="menuOpen=false"><app-icon name="bag"/><span class="cart-text">Carrello</span><span class="cart-count">{{ cart.count() }}</span></a>
+      <button type="button" class="mobile-toggle icon-button" (click)="menuOpen=!menuOpen" [attr.aria-expanded]="menuOpen" [attr.aria-label]="menuOpen?'Chiudi menu':'Apri menu'"><app-icon [name]="menuOpen?'close':'menu'"/></button>
+    </div>
+  </div>
+</header>
+<main id="content"><router-outlet/></main>
+<footer class="footer"><div class="shell footer-inner">
+  <div><a class="brand footer-brand" routerLink="/"><span class="brand-mark"><app-icon name="pizza"/></span><span>pizzeria<span class="brand-accent">italy.</span></span></a><p>Pizza italiana, fatta con passione.</p></div>
+  <div class="footer-links"><a routerLink="/">Menu</a><a routerLink="/ordine">Ordini</a><a routerLink="/cliente">Profilo</a><a routerLink="/prodotto">Gestione prodotti</a></div>
+  <div class="footer-demo" *ngIf="demo">Modalità dimostrativa · Nessun ordine reale</div>
+</div></footer>
+<div class="toast" role="status" *ngIf="notice.message()"><span class="toast-icon"><app-icon name="check"/></span><span>{{notice.message()}}</span><button class="icon-button" (click)="notice.dismiss()" aria-label="Chiudi notifica"><app-icon name="close"/></button></div>

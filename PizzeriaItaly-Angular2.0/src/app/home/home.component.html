@@ -1,0 +1,33 @@
+<div class="shell home">
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-kicker"><span></span> PIZZERIA ARTIGIANALE ITALIANA</span>
+      <h1>La pizza buona.<br> <em>Ovunque tu sia.</em></h1>
+      <p>Impasti a lunga lievitazione, ingredienti scelti e tutto il gusto della pizza italiana. Ordina direttamente dal nostro menu.</p>
+      <button class="hero-button" (click)="goMenu()">Esplora il menu <app-icon name="arrow"/></button>
+      <div class="hero-meta" *ngIf="demo"><span><app-icon name="clock"/> 25–40 min</span><span><app-icon name="star"/> 4,9 <small>(demo)</small></span></div>
+    </div>
+    <div class="hero-photo"><img src="food/hero.webp" alt="Pizza napoletana appena sfornata con basilico e mozzarella" fetchpriority="high"></div>
+  </section>
+  <div class="service-bar"><span><app-icon name="truck"/><strong>Consegna a domicilio</strong></span><i></i><span><app-icon name="pizza"/><strong>Preparata al momento</strong></span><i></i><span><app-icon name="bag"/><strong>Ordina online</strong></span></div>
+  <section id="menu" class="menu-section">
+    <div class="menu-heading"><div><h2>Il nostro menu</h2><p>Trova il tuo prossimo morso preferito.</p></div><div class="search"><app-icon name="search"/><input type="search" aria-label="Cerca nel menu" placeholder="Cerca una pizza, un ingrediente..." [(ngModel)]="query"></div></div>
+    <div class="filter-row">
+      <div class="categories" aria-label="Categorie menu"><button *ngFor="let c of categories" type="button" class="category" [class.selected]="category===c" [attr.aria-pressed]="category===c" (click)="category=c">{{c}}</button></div>
+      <label class="sort"><app-icon name="settings"/><select aria-label="Ordina prodotti" [(ngModel)]="sort"><option value="popular">In evidenza</option><option value="price-asc">Prezzo crescente</option><option value="price-desc">Prezzo decrescente</option><option value="name">Nome A–Z</option></select></label>
+    </div>
+    <div class="results" *ngIf="!isLoading&&!errorMessage">{{filtered.length}} {{filtered.length===1?'prodotto':'prodotti'}}</div>
+    <div class="panel empty-state" *ngIf="isLoading">Caricamento del menu...</div>
+    <div class="panel empty-state" *ngIf="errorMessage"><p>{{errorMessage}}</p><button class="btn primary" (click)="loadProducts()">Riprova</button></div>
+    <div class="panel empty-state" *ngIf="!isLoading&&!errorMessage&&!filtered.length"><span class="empty-icon"><app-icon name="search"/></span><h3>Nessun prodotto trovato</h3><p>Prova una ricerca diversa o cambia categoria.</p><button class="btn outline" (click)="reset()">Azzera filtri</button></div>
+    <div class="product-grid">
+      <article class="product-card" *ngFor="let p of filtered">
+        <div class="product-img"><img [src]="image(p)" [alt]="p.immagine?p.nome:'Foto illustrativa di pizza'" loading="lazy"><span class="product-tag" *ngIf="p.etichetta">{{p.etichetta}}</span></div>
+        <div class="product-body"><div class="product-name"><h3>{{p.nome}}</h3><span class="product-price">{{p.prezzo|currency:'EUR':'symbol':'1.2-2':'it'}}</span></div><p>{{p.descrizione || p.TipoProdotto}}</p>
+          <div class="product-actions"><div class="stepper" aria-label="Quantità"><button (click)="change(p,-1)" [disabled]="amount(p)<=1" [attr.aria-label]="'Diminuisci quantità di '+p.nome"><app-icon name="minus"/></button><span>{{amount(p)}}</span><button (click)="change(p,1)" [disabled]="amount(p)>=p.quantita" [attr.aria-label]="'Aumenta quantità di '+p.nome"><app-icon name="plus"/></button></div><button class="add-btn" [disabled]="!p.disponibilita||p.quantita<1||pending.has(p.id)" (click)="add(p)"><app-icon name="plus"/> {{p.disponibilita&&p.quantita>0?'Aggiungi':'Esaurito'}}</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <a class="floating-cart" *ngIf="cart.count()>0" routerLink="/carrello"><app-icon name="bag"/><span>{{cart.count()}} {{cart.count()===1?'articolo':'articoli'}} · Vai al carrello</span><strong>{{cart.total()|currency:'EUR':'symbol':'1.2-2':'it'}}</strong><app-icon name="arrow"/></a>
+</div>

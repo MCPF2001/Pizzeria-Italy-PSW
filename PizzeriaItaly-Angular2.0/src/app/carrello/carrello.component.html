@@ -1,0 +1,17 @@
+<div class="shell page">
+  <a routerLink="/" class="back-link"><app-icon name="back"/> Torna al menu</a>
+  <div class="page-head"><h1>Il tuo carrello</h1><p>Controlla i prodotti e completa il tuo ordine.</p></div>
+  <div class="panel empty-state" *ngIf="isLoading">Caricamento...</div>
+  <div class="feedback error" *ngIf="errorMessage" role="alert">{{errorMessage}}</div>
+  <div class="panel empty-state" *ngIf="!isLoading&&!cartItems.length&&!errorMessage"><span class="empty-icon"><app-icon name="bag"/></span><h2>Il carrello è vuoto</h2><p>Una buona pizza ti aspetta. Sfoglia il menu e aggiungi quello che desideri.</p><a routerLink="/" class="btn primary">Esplora il menu <app-icon name="arrow"/></a></div>
+  <div class="checkout-grid" *ngIf="cartItems.length">
+    <section class="panel items-panel"><div class="section-top"><h2>Il tuo ordine <span class="pill">{{count}}</span></h2><button class="link-button danger" type="button" (click)="confirmEmpty=true" [disabled]="busy">Svuota</button></div>
+      <div class="confirm" *ngIf="confirmEmpty"><p>Vuoi eliminare tutti i prodotti?</p><button class="btn outline" (click)="confirmEmpty=false">Annulla</button><button class="btn primary" (click)="mutate('empty')">Conferma</button></div>
+      <article class="cart-item" *ngFor="let i of cartItems"><img [src]="image(i)" [alt]="i.nomeProdotto"><div class="item-info"><h3>{{i.nomeProdotto}}</h3><span class="muted">{{i.prezzoProdotto|currency:'EUR':'symbol':'1.2-2':'it'}} / unità</span><div class="item-controls"><button (click)="mutate('minus',i.idProdotto)" [disabled]="busy" [attr.aria-label]="'Diminuisci '+i.nomeProdotto"><app-icon name="minus"/></button><strong>{{i.quantita}}</strong><button (click)="mutate('plus',i.idProdotto)" [disabled]="busy" [attr.aria-label]="'Aumenta '+i.nomeProdotto"><app-icon name="plus"/></button></div></div><div class="item-end"><strong>{{i.prezzoProdotto*i.quantita|currency:'EUR':'symbol':'1.2-2':'it'}}</strong><button class="icon-button danger" (click)="mutate('remove',i.idProdotto)" [disabled]="busy" [attr.aria-label]="'Rimuovi '+i.nomeProdotto"><app-icon name="trash"/></button></div></article>
+      <a routerLink="/" class="back-link add-more"><app-icon name="plus"/> Aggiungi altri prodotti</a>
+    </section>
+    <aside class="panel checkout"><h2>Riepilogo</h2><div class="price-line"><span>Subtotale ({{count}} articoli)</span><strong>{{total|currency:'EUR':'symbol':'1.2-2':'it'}}</strong></div><div class="price-line total"><span>Totale prodotti</span><strong>{{total|currency:'EUR':'symbol':'1.2-2':'it'}}</strong></div>
+      <form #orderForm="ngForm" (ngSubmit)="placeOrder()"><div class="field"><label for="address"><app-icon name="pin"/> Indirizzo di consegna</label><textarea id="address" name="address" required [(ngModel)]="indirizzoSpedizione" autocomplete="street-address" placeholder="Via, numero civico, città"></textarea></div><div class="field"><label for="payment"><app-icon name="card"/> Metodo di pagamento</label><select id="payment" name="payment" [(ngModel)]="metodoPagamento"><option [ngValue]="1">Carta di credito</option><option [ngValue]="2">PayPal</option></select></div><div class="demo-payment" *ngIf="demo">Demo: nessun pagamento reale e nessun dato della carta richiesto.</div><button class="btn primary full-width" type="submit" [disabled]="busy||orderForm.invalid||!indirizzoSpedizione.trim()"> {{busy?'Attendi...':demo?'Conferma ordine demo':'Effettua ordine'}} <app-icon name="arrow"/></button></form>
+    </aside>
+  </div>
+</div>

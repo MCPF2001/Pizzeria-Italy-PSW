@@ -1,0 +1,17 @@
+<div class="shell page">
+  <a routerLink="/" class="back-link"><app-icon name="back"/> Torna al menu</a>
+  <div class="page-head"><h1>Gestione prodotti</h1><p>Aggiungi una nuova proposta nel menu della pizzeria.</p></div>
+  <div class="manage-grid"><section class="panel">
+    <h2>Nuovo prodotto</h2>
+    <form class="form-grid" #productForm="ngForm" (ngSubmit)="aggiungiProdotto()">
+      <div class="field full"><label for="nome">Nome prodotto</label><input id="nome" name="nome" [(ngModel)]="prodotto.nome" required placeholder="Es. Margherita speciale"></div>
+      <div class="field"><label for="prezzo">Prezzo (€)</label><input id="prezzo" name="prezzo" type="number" step="0.01" min="0.01" required [(ngModel)]="prodotto.prezzo"></div>
+      <div class="field"><label for="category">Categoria</label><input id="category" name="category" list="category-list" required [(ngModel)]="prodotto.TipoProdotto"><datalist id="category-list"><option *ngFor="let c of categories" [value]="c"></option></datalist></div>
+      <div class="field full" *ngIf="demo"><label for="description">Descrizione (demo)</label><textarea id="description" name="description" [(ngModel)]="prodotto.descrizione" placeholder="Ingredienti e caratteristiche del prodotto"></textarea></div>
+      <div class="field"><label for="qty">Quantità disponibile</label><input id="qty" name="qty" type="number" min="0" step="1" required [(ngModel)]="prodotto.quantita"></div>
+      <div class="availability"><label><input type="checkbox" name="available" [(ngModel)]="prodotto.disponibilita"> Visibile nel menu</label></div>
+      <div class="full"><button type="submit" class="btn primary" [disabled]="productForm.invalid||busy||!prodotto.nome.trim()||prodotto.prezzo<=0"><app-icon name="plus"/> Aggiungi prodotto</button></div>
+    </form>
+    <p *ngIf="successMessage" class="feedback" role="status">{{successMessage}} <a routerLink="/">Visualizza menu</a></p><p *ngIf="errorMessage" class="feedback error" role="alert">{{errorMessage}}</p>
+  </section><aside class="panel preview"><h3>Anteprima prodotto</h3><img src="food/margherita.webp" alt="Foto di esempio di una pizza"><div><h3>{{prodotto.nome||'Nome prodotto'}}</h3><strong>{{(prodotto.prezzo||0)|currency:'EUR':'symbol':'1.2-2':'it'}}</strong></div><p>{{prodotto.descrizione||prodotto.TipoProdotto}}</p><span class="pill">{{prodotto.disponibilita&&prodotto.quantita>0?'Disponibile':'Non disponibile'}}</span><small>Immagine illustrativa. I dati reali vengono inviati a Spring Boot.</small></aside></div>
+</div>
